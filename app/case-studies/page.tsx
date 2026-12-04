@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Reveal, SectionHeading } from "@/components/ui";
+import { Reveal, StaggerContainer, RevealItem, SectionHeading } from "@/components/ui";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -78,18 +78,18 @@ export default function CaseStudiesPage() {
       <section className="relative overflow-hidden bg-orange-50 px-6 pb-16 pt-32 grid-overlay">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-hero-gradient opacity-70" />
         <div className="relative mx-auto max-w-3xl text-center">
-          <Reveal>
+          <Reveal variant="fade-down">
             <span className="inline-block rounded-full border border-orange-300 bg-orange-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-600">
               Case Studies
             </span>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.15} variant="fade-up">
             <h1 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
               Real Projects.{" "}
               <span className="text-gradient">Measurable Results.</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.2}>
+          <Reveal delay={0.25} variant="fade-up">
             <p className="mt-5 text-base leading-relaxed text-slate-600">
               We let the work speak. Explore how Orizo has helped enterprises,
               growing businesses, and EdTech companies achieve transformational outcomes.
@@ -101,52 +101,47 @@ export default function CaseStudiesPage() {
       {/* Case cards */}
       <section className="px-6 py-20" aria-label="Case studies">
         <div className="mx-auto max-w-6xl space-y-14">
-          {cases.map((c) => (
-            <Reveal key={c.id} delay={0.05}>
+          {cases.map((c, idx) => (
+            <Reveal key={c.id} variant={idx % 2 === 0 ? "fade-left" : "fade-right"} delay={0.05}>
               <article id={c.id} className="glass rounded-3xl p-8 md:p-12">
-                <span className="inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-600">
-                  {c.tag}
-                </span>
-                <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-                  {c.title}
-                </h2>
+                <Reveal variant="fade-down" delay={0.1}>
+                  <span className="inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-600">
+                    {c.tag}
+                  </span>
+                </Reveal>
+                <Reveal variant="fade-up" delay={0.15}>
+                  <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+                    {c.title}
+                  </h2>
+                </Reveal>
 
                 <div className="mt-8 grid gap-8 md:grid-cols-2">
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                      The Challenge
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.challenge}</p>
-                    <h3 className="mt-6 text-xs font-semibold uppercase tracking-widest text-orange-600">
-                      Our Solution
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.solution}</p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {c.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
-                        >
-                          {t}
-                        </span>
-                      ))}
+                  <Reveal variant="fade-left" delay={0.2}>
+                    <div>
+                      <h3 className="text-xs font-semibold uppercase tracking-widest text-orange-600">The Challenge</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.challenge}</p>
+                      <h3 className="mt-6 text-xs font-semibold uppercase tracking-widest text-orange-600">Our Solution</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.solution}</p>
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {c.tech.map((t) => (
+                          <span key={t} className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{t}</span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  </Reveal>
 
                   <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                      Results
-                    </h3>
-                    <ul className="mt-4 space-y-5">
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-orange-600">Results</h3>
+                    <StaggerContainer staggerDelay={0.12} variant="scale-in" style={{ marginTop: 16 }}>
                       {c.results.map((r) => (
-                        <li key={r.label} className="flex items-center gap-4">
-                          <span className="font-display text-2xl font-bold text-gradient whitespace-nowrap">
-                            {r.metric}
-                          </span>
-                          <span className="text-sm text-slate-600">{r.label}</span>
-                        </li>
+                        <RevealItem key={r.label}>
+                          <div className="flex items-center gap-4 py-2">
+                            <span className="font-display text-2xl font-bold text-gradient whitespace-nowrap">{r.metric}</span>
+                            <span className="text-sm text-slate-600">{r.label}</span>
+                          </div>
+                        </RevealItem>
                       ))}
-                    </ul>
+                    </StaggerContainer>
                   </div>
                 </div>
               </article>
@@ -157,7 +152,7 @@ export default function CaseStudiesPage() {
 
       {/* CTA */}
       <section className="bg-slate-50 px-6 py-20">
-        <Reveal>
+        <Reveal variant="scale-up">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">
               Your success story starts here

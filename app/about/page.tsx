@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Reveal, SectionHeading } from "@/components/ui";
+import { Reveal, StaggerContainer, RevealItem, SectionHeading, SlideInLine } from "@/components/ui";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -31,18 +31,18 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-orange-50 px-6 pb-16 pt-32 grid-overlay">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-hero-gradient opacity-70" />
         <div className="relative mx-auto max-w-3xl text-center">
-          <Reveal>
+          <Reveal variant="fade-down">
             <span className="inline-block rounded-full border border-orange-300 bg-orange-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-600">
               About Orizo
             </span>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.15} variant="fade-up">
             <h1 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
               We Build Technology That{" "}
               <span className="text-gradient">Moves Business Forward</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.2}>
+          <Reveal delay={0.25} variant="fade-up">
             <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
               Orizo Technologies was founded on a single conviction: every business —
               regardless of size or sector — deserves access to world-class technology.
@@ -55,10 +55,11 @@ export default function AboutPage() {
       {/* Mission block */}
       <section className="px-6 py-20" aria-labelledby="mission-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2">
-          <Reveal>
+          <Reveal variant="fade-left">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">Our Mission</p>
-              <h2 id="mission-heading" className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-4xl">
+              <SlideInLine />
+              <h2 id="mission-heading" className="mt-4 font-display text-3xl font-bold text-slate-900 sm:text-4xl">
                 Democratise Technology. Accelerate Growth.
               </h2>
               <p className="mt-5 text-slate-600 leading-relaxed">
@@ -74,18 +75,20 @@ export default function AboutPage() {
               </p>
             </div>
           </Reveal>
-          <Reveal delay={0.15}>
+          <Reveal variant="fade-right" delay={0.15}>
             <div className="grid grid-cols-2 gap-4">
               {[
                 { label: "Founded", value: "2020" },
                 { label: "Team Size", value: "50+" },
                 { label: "Countries", value: "8" },
                 { label: "Industries", value: "15+" },
-              ].map((s) => (
-                <div key={s.label} className="glass rounded-2xl p-6 text-center">
-                  <p className="font-display text-3xl font-bold text-slate-900">{s.value}</p>
-                  <p className="mt-1 text-sm text-slate-500">{s.label}</p>
-                </div>
+              ].map((s, i) => (
+                <Reveal key={s.label} variant="scale-in" delay={i * 0.1}>
+                  <div className="glass rounded-2xl p-6 text-center">
+                    <p className="font-display text-3xl font-bold text-slate-900">{s.value}</p>
+                    <p className="mt-1 text-sm text-slate-500">{s.label}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </Reveal>
@@ -101,9 +104,11 @@ export default function AboutPage() {
         />
         <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
           {values.map((v, i) => (
-            <Reveal key={v.title} delay={i * 0.08}>
+            <Reveal key={v.title} variant="fade-up" delay={i * 0.08}>
               <div className="glass rounded-2xl p-6">
-                <span className="text-3xl" role="img" aria-label={v.title}>{v.icon}</span>
+                <Reveal variant="scale-in" delay={i * 0.08 + 0.1}>
+                  <span className="text-3xl" role="img" aria-label={v.title}>{v.icon}</span>
+                </Reveal>
                 <h3 className="mt-3 font-display font-semibold text-slate-900">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{v.body}</p>
               </div>
@@ -121,7 +126,7 @@ export default function AboutPage() {
         />
         <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-4">
           {team.map((m, i) => (
-            <Reveal key={m.name} delay={i * 0.1}>
+            <Reveal key={m.name} variant="scale-up" delay={i * 0.1}>
               <div className="glass rounded-2xl p-6 text-center">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 font-display text-xl font-bold text-white">
                   {m.initial}
@@ -137,7 +142,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="bg-slate-50 px-6 py-20">
-        <Reveal>
+        <Reveal variant="scale-up">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">
               Join the businesses already growing with Orizo

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Reveal, SectionHeading } from "@/components/ui";
+import { Reveal, StaggerContainer, RevealItem, SectionHeading, SlideInLine } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Services | Custom Software, Enterprise & EdTech Solutions",
@@ -147,18 +147,18 @@ export default function ServicesPage() {
       <section className="relative overflow-hidden bg-orange-50 px-6 pb-16 pt-32 grid-overlay">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-hero-gradient opacity-70" />
         <div className="relative mx-auto max-w-3xl text-center">
-          <Reveal>
+          <Reveal variant="fade-down">
             <span className="inline-block rounded-full border border-orange-300 bg-orange-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-600">
               Our Services
             </span>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.15} variant="fade-up">
             <h1 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
               Technology Solutions for{" "}
               <span className="text-gradient">Every Business Need</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.2}>
+          <Reveal delay={0.25} variant="fade-up">
             <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
               From enterprise digital transformation to SMB growth tools and EdTech
               platforms — we pair technical depth with business understanding to deliver
@@ -168,53 +168,56 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Service cards */}
+      {/* Service cards — alternate left/right */}
       <section className="px-6 py-20" aria-label="Service list">
         <div className="mx-auto max-w-6xl space-y-14">
-          {services.map((s) => (
-            <Reveal key={s.id} delay={0.05}>
+          {services.map((s, idx) => (
+            <Reveal key={s.id} variant={idx % 2 === 0 ? "fade-left" : "fade-right"} delay={0.05}>
               <article
                 id={s.id}
                 className="glass grid gap-10 rounded-3xl p-8 md:grid-cols-2 md:p-12"
               >
                 <div>
-                  <span className="inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-600">
-                    {s.tag}
-                  </span>
-                  <div className="mt-4 flex items-center gap-3">
-                    <span className="text-4xl" role="img" aria-label={s.title}>
-                      {s.icon}
+                  <Reveal variant="fade-down" delay={0.1}>
+                    <span className="inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-600">
+                      {s.tag}
                     </span>
-                    <h2 className="font-display text-2xl font-bold text-slate-900">
-                      {s.title}
-                    </h2>
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                    {s.description}
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105"
-                    style={{ boxShadow: "0 4px 14px rgba(249,115,22,0.35)" }}
-                  >
-                    {s.cta} &rarr;
-                  </Link>
+                  </Reveal>
+                  <Reveal variant="fade-up" delay={0.15}>
+                    <div className="mt-4 flex items-center gap-3">
+                      <span className="text-4xl" role="img" aria-label={s.title}>{s.icon}</span>
+                      <h2 className="font-display text-2xl font-bold text-slate-900">{s.title}</h2>
+                    </div>
+                  </Reveal>
+                  <Reveal variant="fade-up" delay={0.2}>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-600">{s.description}</p>
+                    <Link
+                      href="/contact"
+                      className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105"
+                      style={{ boxShadow: "0 4px 14px rgba(249,115,22,0.35)" }}
+                    >
+                      {s.cta} &rarr;
+                    </Link>
+                  </Reveal>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                    What We Deliver
-                  </h3>
-                  <ul className="mt-4 space-y-3">
+                  <Reveal variant="fade-left" delay={0.15}>
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+                      What We Deliver
+                    </h3>
+                    <SlideInLine />
+                  </Reveal>
+                  <StaggerContainer staggerDelay={0.07} variant="fade-up" style={{ marginTop: 16 }}>
                     {s.deliverables.map((d) => (
-                      <li key={d} className="flex items-start gap-2 text-sm text-slate-700">
-                        <span className="mt-0.5 font-bold text-orange-500" aria-hidden="true">
-                          &#10003;
-                        </span>
-                        {d}
-                      </li>
+                      <RevealItem key={d}>
+                        <div className="flex items-start gap-2 text-sm text-slate-700 py-1">
+                          <span className="mt-0.5 font-bold text-orange-500" aria-hidden="true">&#10003;</span>
+                          {d}
+                        </div>
+                      </RevealItem>
                     ))}
-                  </ul>
+                  </StaggerContainer>
                 </div>
               </article>
             </Reveal>
@@ -222,7 +225,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Process */}
+      {/* Process steps */}
       <section className="bg-slate-50 px-6 py-20" aria-labelledby="process-heading">
         <SectionHeading
           eyebrow="How We Work"
@@ -232,10 +235,12 @@ export default function ServicesPage() {
         <div className="mx-auto mt-14 max-w-5xl">
           <ol className="grid gap-6 md:grid-cols-5">
             {steps.map((step, i) => (
-              <Reveal key={step.n} delay={i * 0.1}>
+              <Reveal key={step.n} variant="scale-up" delay={i * 0.12}>
                 <li className="flex flex-col items-center text-center px-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 font-display text-lg font-bold text-white"
-                    style={{ boxShadow: "0 4px 14px rgba(249,115,22,0.35)" }}>
+                  <div
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 font-display text-lg font-bold text-white"
+                    style={{ boxShadow: "0 4px 14px rgba(249,115,22,0.35)" }}
+                  >
                     {step.n}
                   </div>
                   <h3 className="mt-3 font-display font-semibold text-slate-900">{step.t}</h3>
@@ -249,7 +254,7 @@ export default function ServicesPage() {
 
       {/* CTA */}
       <section className="px-6 py-20">
-        <Reveal>
+        <Reveal variant="scale-up">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">
               Not sure which service you need?
