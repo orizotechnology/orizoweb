@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.orizotechnologies.com";
 
@@ -16,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Orizo Technologies",
   },
   description:
-    "Orizo Technologies builds custom software, digital transformation and EdTech solutions for large and small scale businesses. Web, mobile, cloud, AI and learning platforms.",
+    "Orizo Technologies builds custom software, digital transformation and EdTech solutions for large and small scale businesses.",
   keywords: [
     "Orizo Technologies",
     "business software solutions",
@@ -32,15 +28,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Orizo Technologies",
     title: "Orizo Technologies | Business Solutions & EdTech Software Development",
-    description:
-      "Custom software, digital transformation and EdTech solutions for businesses of every size.",
+    description: "Custom software, digital transformation and EdTech solutions for businesses of every size.",
     url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
     title: "Orizo Technologies",
-    description:
-      "Custom software, digital transformation and EdTech solutions for businesses of every size.",
+    description: "Custom software, digital transformation and EdTech solutions for businesses of every size.",
   },
   robots: { index: true, follow: true },
 };
@@ -56,24 +50,34 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Orizo Technologies",
   url: SITE_URL,
-  description:
-    "Software company providing business solutions for large and small scale enterprises and EdTech platforms.",
-  sameAs: [
-    "https://www.linkedin.com/company/orizo-technologies",
-    "https://twitter.com/orizotech",
-  ],
+  description: "Software company providing business solutions for large and small scale enterprises and EdTech platforms.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="font-sans antialiased bg-white text-slate-900">
+    <html lang="en">
+      <head>
+        {/* Load fonts directly — works without Google Fonts network access */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+      </head>
+      <body style={{
+        margin: 0,
+        padding: 0,
+        background: "#ffffff",
+        color: "#0F172A",
+        fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        WebkitFontSmoothing: "antialiased",
+        MozOsxFontSmoothing: "grayscale",
+      }}>
         <Navbar />
         <main>{children}</main>
         <Footer />
