@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -34,27 +35,15 @@ export default function Navbar() {
       >
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5" aria-label="Orizo Technologies home">
-          {/* OT badge */}
-          <div
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              background: "linear-gradient(135deg, #F97316, #EA580C)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 900,
-              fontSize: 15,
-              color: "#fff",
-              letterSpacing: "-0.03em",
-              flexShrink: 0,
-              boxShadow: "0 3px 10px rgba(249,115,22,0.35)",
-              fontFamily: "var(--font-space, 'Space Grotesk', sans-serif)",
-            }}
-          >
-            OT
-          </div>
+          <Image
+            src="/ot.png"
+            alt="Orizo Technologies Logo"
+            width={40}
+            height={35}
+            className="object-contain"
+            style={{ width: 40, height: "auto" }}
+            priority
+          />
           <span className="font-display text-lg font-bold tracking-tight">
             <span style={{ color: "#F97316" }}>Orizo</span>
             <span style={{ color: "#0F172A" }}> Technologies</span>
