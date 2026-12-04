@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -34,9 +35,13 @@ export default function Navbar() {
       >
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5" aria-label="Orizo Technologies home">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 font-display text-lg font-bold text-white shadow-sm">
-            O
-          </span>
+          <Image 
+            src="/orizo-logo.png" 
+            alt="Orizo Technologies Logo" 
+            width={36} 
+            height={36}
+            className="h-9 w-9 object-contain"
+          />
           <span className="font-display text-lg font-bold tracking-tight text-slate-900">
             Orizo<span className="text-gradient"> Technologies</span>
           </span>

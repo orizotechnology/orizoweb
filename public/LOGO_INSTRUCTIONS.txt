@@ -1,0 +1,18 @@
+ORIZO LOGO REQUIRED
+===================
+
+Please save the Orizo Technologies logo (the orange and black circular logo) as:
+  orizo-logo.png
+
+in this folder (public/).
+
+The logo should be:
+- The circular Orizo symbol with orange circle and black swoosh
+- PNG format with transparent background
+- Recommended size: 512x512px or similar square dimensions
+
+This logo will be used in:
+- Navigation bar (top left)
+- Footer (bottom left)
+
+The code is already configured to use: /orizo-logo.png

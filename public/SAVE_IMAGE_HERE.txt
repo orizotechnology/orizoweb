@@ -1,0 +1,19 @@
+INSTRUCTIONS TO ADD BACKGROUND IMAGE
+=====================================
+
+Please save the Orizo Technologies office image as:
+  orizo-bg.jpg
+
+in this folder (public/).
+
+The image should show:
+- Orizo Technologies logo on the wall
+- Modern office workspace
+- Computers with code on screens
+- Orange-themed lighting and decor
+- Gaming PC with orange lights
+
+Once saved, the image will automatically appear as the background
+on the home page when you refresh your browser at http://localhost:3000
+
+The filename must be exactly: orizo-bg.jpg

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Hero3D from "@/components/Hero3D";
 import { Reveal, Counter, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 const stats = [
   { label: "Enterprises Served", value: 120, suffix: "+" },
   { label: "Projects Delivered", value: 300, suffix: "+" },
-  { label: "EdTech Learners", value: 50000, suffix: "+" },
+  { label: "Orizo Tech Learners", value: 500, suffix: "+" },
   { label: "Success Rate", value: 98, suffix: "%" },
 ];
 
@@ -84,12 +83,23 @@ const testimonials = [
 ];
 
 export default function HomePage() {
+  // Orizo Technologies Home Page with office background
   return (
     <>
       {/* HERO */}
-      <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 pt-20 grid-overlay">
-        <Hero3D />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-hero-gradient" />
+      <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 pt-20">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundImage: 'url(/orizo-bg.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        />
+        {/* Overlay for better text readability */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/50" />
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <Reveal>
@@ -99,15 +109,15 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-slate-900 sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
               Technology That{" "}
-              <span className="text-gradient">Scales With</span>
+              <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">Scales With</span>
               <br /> Your Business
             </h1>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-gray-100 sm:text-lg">
               Orizo Technologies delivers custom software, enterprise digital
               transformation, and EdTech platforms — built to grow your business,
               empower your teams, and educate the world.
@@ -134,8 +144,8 @@ export default function HomePage() {
         </div>
 
         <div aria-hidden="true" className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1">
-          <span className="text-xs text-slate-500">Scroll to explore</span>
-          <div className="h-8 w-0.5 animate-bounce rounded-full bg-gradient-to-b from-orange-500 to-transparent" />
+          <span className="text-xs text-white/80">Scroll to explore</span>
+          <div className="h-8 w-0.5 animate-bounce rounded-full bg-gradient-to-b from-orange-400 to-transparent" />
         </div>
       </section>
 
