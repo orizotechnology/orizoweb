@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 
 const services = [
   { name: "Custom Software Development", href: "/services#enterprise" },
@@ -25,15 +24,30 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2.5">
-              <Image 
-                src="/orizo-logo.png" 
-                alt="Orizo Technologies Logo" 
-                width={36} 
-                height={36}
-                className="h-9 w-9 object-contain"
-              />
-              <span className="font-display text-lg font-bold text-slate-900">
-                Orizo<span className="text-gradient"> Tech</span>
+              {/* OT badge */}
+              <div
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: 10,
+                  background: "linear-gradient(135deg, #F97316, #EA580C)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: 900,
+                  fontSize: 15,
+                  color: "#fff",
+                  letterSpacing: "-0.03em",
+                  flexShrink: 0,
+                  boxShadow: "0 3px 10px rgba(249,115,22,0.3)",
+                  fontFamily: "var(--font-space, 'Space Grotesk', sans-serif)",
+                }}
+              >
+                OT
+              </div>
+              <span className="font-display text-lg font-bold">
+                <span style={{ color: "#F97316" }}>Orizo</span>
+                <span style={{ color: "#0F172A" }}> Technologies</span>
               </span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-500">
