@@ -14,18 +14,45 @@ const links = [
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [open,     setOpen]     = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [visible,  setVisible]  = useState(true);
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const diff = currentY - lastY;
+
+      // scrolled state for shadow/background
+      setScrolled(currentY > 20);
+
+      // hide when scrolling DOWN more than 8px, show when scrolling UP
+      if (diff > 8 && currentY > 80) {
+        setVisible(false);
+        setOpen(false);       // close mobile menu if open
+      } else if (diff < -4) {
+        setVisible(true);
+      }
+
+      lastY = currentY;
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className="fixed top-0 z-50 w-full px-4 pt-4">
+    <header
+      className="fixed top-0 z-50 w-full px-4 pt-4"
+      style={{
+        transform: visible ? "translateY(0)" : "translateY(-120%)",
+        transition: "transform 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+        willChange: "transform",
+      }}
+    >
       <nav
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-6 py-3 transition-shadow ${
           scrolled
